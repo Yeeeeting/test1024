@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研討會報名 - 敏捷思維導入教學行政</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Inter 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 設置基本字體 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+
+        /* 自訂滾動條樣式 (增加工業感) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d3748; /* 軌道顏色 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #718096; /* 滑塊顏色 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0; /* 滑塊 hover 顏色 */
+        }
+
+        /* 自訂表單元素焦點樣式 */
+        .form-input-industrial:focus {
+            border-color: #4299e1; /* 焦點邊框顏色 - 藍色 */
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5); /* 焦點光暈 */
+        }
+        .form-select-industrial:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5);
+        }
+        .form-textarea-industrial:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5);
+        }
+        .form-radio-industrial:checked {
+            background-color: #4299e1;
+            border-color: #4299e1;
+        }
+
+        /* 按鈕載入中樣式 */
+        .btn-loading {
+            position: relative;
+            cursor: wait;
+            opacity: 0.8;
+        }
+        .btn-loading .spinner {
+            display: inline-block;
+            width: 1.25rem; /* 20px */
+            height: 1.25rem; /* 20px */
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 0.5rem; /* 8px */
+            vertical-align: middle;
+        }
+        .btn-loading .btn-text {
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <!-- 主容器 -->
+    <div class="flex items-center justify-center min-h-screen w-full px-4 py-12 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        
+        <!-- 報名表卡片 -->
+        <div class="max-w-3xl w-full bg-gray-800 rounded-xl shadow-2xl overflow-hidden border border-gray-700">
+            
+            <!-- 頂部標題區塊 -->
+            <header class="bg-gray-700 p-6 md:p-8 border-b border-gray-600">
+                <h1 class="text-2xl md:text-3xl font-bold text-white text-center mb-2">
+                    敏捷思維導入教學行政
+                </h1>
+                <h2 class="text-lg md:text-xl text-gray-300 text-center">
+                    Hello World 2025 開發者大會心得分享暨實務研討會
+                </h2>
+            </header>
+
+            <!-- 內容區塊 -->
+            <main class="p-6 md:p-8 space-y-8">
+
+                <!-- 1. 活動資訊 -->
+                <section class="bg-gray-700/50 p-6 rounded-lg border border-gray-600">
+                    <h3 class="text-xl font-semibold text-white mb-5 pb-2 border-b border-gray-600 uppercase tracking-wider">
+                        活動資訊
+                    </h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="font-semibold w-16 shrink-0">目&nbsp;&nbsp;&nbsp;&nbsp;的：</span>
+                            <span>分享「敏捷開發 (Agile)」的核心精神，並共同探討如何將其應用於教學部的日常行政、專案管理 (如 QCC、OSCE 籌備) 中，以提升團隊效率與應變能力。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-semibold w-16 shrink-0">日&nbsp;&nbsp;&nbsp;&nbsp;期：</span>
+                            <span>2025 年 10 月 31 日 (五)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-semibold w-16 shrink-0">時&nbsp;&nbsp;&nbsp;&nbsp;間：</span>
+                            <span>14:00 - 15:30 (共 1.5 小時)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-semibold w-16 shrink-0">地&nbsp;&nbsp;&nbsp;&nbsp;點：</span>
+                            <span>教學部會議室</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 2. 線上報名表單 -->
+                <section>
+                    <h3 class="text-xl font-semibold text-white mb-6 pb-2 border-b border-gray-600 uppercase tracking-wider">
+                        線上報名
+                    </h3>
+                    
+                    <!-- 表單 -->
+                    <form id="registrationForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 姓名 -->
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">姓名</label>
+                                <input type="text" id="name" name="name"
+                                       class="form-input-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none transition duration-200"
+                                       placeholder="請輸入您的姓名" required>
+                            </div>
+
+                            <!-- 電子郵件 -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">電子郵件 (Email)</label>
+                                <input type="email" id="email" name="email"
+                                       class="form-input-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none transition duration-200"
+                                       placeholder="example@email.com" required>
+                            </div>
+                        </div>
+
+                        <!-- 職稱 (必填) -->
+                        <div>
+                            <label for="title" class="block text-sm font-medium text-gray-300 mb-2">
+                                職稱 <span class="text-red-400">(必填)</span>
+                            </label>
+                            <select id="title" name="title"
+                                    class="form-select-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none transition duration-200"
+                                    required>
+                                <option value="" disabled selected>-- 請選擇您的職稱 --</option>
+                                <option value="doctor">醫師</option>
+                                <option value="nurse">護理師</option>
+                                <option value="medical_staff">醫事人員</option>
+                                <option value="admin_staff">行政人員</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+
+                        <!-- 是否需要茶水點心 -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">是否需要茶水點心？</label>
+                            <div class="flex items-center space-x-6 mt-3">
+                                <label for="refreshments_yes" class="flex items-center cursor-pointer">
+                                    <input type="radio" id="refreshments_yes" name="refreshments" value="yes"
+                                           class="form-radio-industrial h-5 w-5 bg-gray-700 border-gray-600 text-blue-500 focus:ring-blue-600 focus:ring-2 transition duration-200">
+                                    <span class="ml-2 text-gray-200">是</span>
+                                </label>
+                                <label for="refreshments_no" class="flex items-center cursor-pointer">
+                                    <input type="radio" id="refreshments_no" name="refreshments" value="no"
+                                           class="form-radio-industrial h-5 w-5 bg-gray-700 border-gray-600 text-blue-500 focus:ring-blue-600 focus:ring-2 transition duration-200"
+                                           checked>
+                                    <span class="ml-2 text-gray-200">否</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 會前提問 -->
+                        <div>
+                            <label for="questions" class="block text-sm font-medium text-gray-300 mb-2">會前提問</label>
+                            <textarea id="questions" name="questions" rows="4"
+                                      class="form-textarea-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none transition duration-200"
+                                      placeholder="您目前在行政工作上遇到的困難？或最想了解關於「敏捷」的哪個部分？"></textarea>
+                        </div>
+
+                        <!-- 錯誤訊息顯示區 -->
+                        <div id="errorMessage" class="hidden p-4 bg-red-800 border border-red-600 text-red-200 rounded-md">
+                            <!-- 錯誤訊息將插入此處 -->
+                        </div>
+
+                        <!-- 提交按鈕 -->
+                        <div class="pt-4">
+                            <button type="submit" id="submitButton"
+                                    class="w-full flex justify-center items-center py-3 px-6 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500 transition duration-300 ease-in-out uppercase tracking-wider">
+                                <span class="spinner" style="display: none;"></span>
+                                <span class="btn-text">確認報名</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+
+            <!-- 頁尾 -->
+            <footer class="bg-gray-700 p-6 border-t border-gray-600">
+                <p class="text-center text-sm text-gray-400 mb-1">
+                    主辦單位：教學部 聯絡人：盧英云 (分機57425)
+                </p>
+                <p class="text-center text-xs text-gray-500">
+                    本報名資料僅供本次研討會聯繫與餐點統計使用。
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 提交成功訊息框 (Modal) -->
+    <div id="successMessage" class="fixed inset-0 bg-gray-900 bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-gray-800 rounded-lg shadow-2xl p-8 max-w-sm w-full border border-gray-600">
+            <h4 class="text-xl font-bold text-white text-center mb-4">報名成功！</h4>
+            <p class="text-gray-300 text-center mb-6">
+                感謝您的報名，我們已收到您的資料。
+            </p>
+            <button id="closeMessage"
+                    class="w-full py-2 px-4 rounded-md text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500 transition duration-200">
+                關閉
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ########## 新增/修改的 JavaScript ##########
+
+        // 1. 替換成您部署的 Google Apps Script 網址
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx22ZK5mbrHkoLrobMHBUVbiCaiM1KfALnopd6zpvMoDZBnjEUMn6jxctEWMuiV2RQw/exec'; 
+
+        const form = document.getElementById('registrationForm');
+        const submitButton = document.getElementById('submitButton');
+        const buttonSpinner = submitButton.querySelector('.spinner');
+        const buttonText = submitButton.querySelector('.btn-text');
+        const successMessage = document.getElementById('successMessage');
+        const closeButton = document.getElementById('closeMessage');
+        const errorMessageContainer = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', function(event) {
+            // 防止表單實際提交
+            event.preventDefault();
+
+            // 顯示載入中狀態
+            setLoading(true);
+            errorMessageContainer.classList.add('hidden');
+
+            const formData = new FormData(form);
+
+            // 使用 fetch 將資料 POST 到 Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData,
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    // 成功
+                    successMessage.classList.remove('hidden');
+                    form.reset(); // (可選) 重置表單
+                } else {
+                    // 失敗 (由 GAS 回傳)
+                    throw new Error(data.message || '報名失敗，請稍後再試。');
+                }
+            })
+            .catch(error => {
+                // 網路或 fetch 錯誤
+                console.error('Error:', error);
+                
+                // *** 變更開始 ***
+                // 提供更明確的錯誤提示
+                let userMessage = error.message || '發生未知的錯誤，請檢查您的網路連線。';
+
+                if (userMessage.includes('SpreadsheetApp') || userMessage.includes('openById')) {
+                    userMessage = '伺服器發生錯誤：無法存取 Google Sheet。\n\n' +
+                                  '請檢查：\n' +
+                                  '1. Google Apps Script (Code.gs) 中的 "SHEET_ID" 是否已正確填寫？\n' +
+                                  '2. 您是否已授權 Apps Script 存取 Google Sheets 的權限？\n\n' +
+                                  '詳細錯誤：' + error.message;
+                }
+                
+                showError(userMessage);
+                // *** 變更結束 ***
+            })
+            .finally(() => {
+                // 無論成功或失敗，都解除載入狀態
+                setLoading(false);
+            });
+        });
+
+        // 關閉成功訊息
+        closeButton.addEventListener('click', function() {
+            successMessage.classList.add('hidden');
+        });
+
+        // 設置按鈕載入狀態
+        function setLoading(isLoading) {
+            if (isLoading) {
+                submitButton.disabled = true;
+                submitButton.classList.add('btn-loading');
+                buttonSpinner.style.display = 'inline-block';
+                buttonText.textContent = '傳送中...';
+            } else {
+                submitButton.disabled = false;
+                submitButton.classList.remove('btn-loading');
+                buttonSpinner.style.display = 'none';
+                buttonText.textContent = '確認報名';
+            }
+        }
+
+        // 顯示錯誤訊息
+        function showError(message) {
+            errorMessageContainer.textContent = message;
+            errorMessageContainer.classList.remove('hidden');
+            // *** 新增：允許錯誤訊息中的換行符號 \n 生效 ***
+            errorMessageContainer.style.whiteSpace = 'pre-wrap';
+        }
+
+    </script>
+
+</body>
+</html>
+
