@@ -6,6 +6,8 @@
     <title>研討會報名 - 敏捷思維導入教學行政</title>
     <!-- 載入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Chart.js (用於圖表顯示) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- 載入 Inter 字體 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +125,48 @@
                     </ul>
                 </section>
 
+                <!-- ################################################## -->
+                <!-- 插播：即時報名儀表板 (Dashboard Section) -->
+                <!-- ################################################## -->
+                <section id="dashboardSection" class="bg-gray-800 border border-gray-600 rounded-lg p-6 shadow-inner relative overflow-hidden">
+                    <!-- 工業風裝飾線條 -->
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-purple-600"></div>
+                    
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-2">
+                        <h3 class="text-xl font-semibold text-white uppercase tracking-wider flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            報名即時現況
+                        </h3>
+                        <span id="lastUpdated" class="text-xs text-gray-500 font-mono">讀取中...</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 左側：關鍵指標 (KPIs) -->
+                        <div class="md:col-span-1 flex flex-col gap-4 h-full">
+                            <!-- 總人數 -->
+                            <div class="bg-gray-700/50 p-4 rounded border border-gray-600 flex-1 flex flex-col justify-center">
+                                <p class="text-xs text-gray-400 uppercase tracking-wider">目前報名總人數</p>
+                                <p id="kpiTotal" class="text-4xl font-bold text-white mt-1">--</p>
+                            </div>
+                            <!-- 職稱概況文字版 -->
+                            <div class="bg-gray-700/50 p-4 rounded border border-gray-600 flex-1 flex flex-col justify-center">
+                                <p class="text-xs text-gray-400 uppercase tracking-wider">最新報名</p>
+                                <div id="latestAttendee" class="mt-2 text-sm text-gray-300">
+                                    尚無資料
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右側：職稱分佈圖表 -->
+                        <div class="md:col-span-2 bg-gray-700/30 p-2 rounded border border-gray-600 flex items-center justify-center" style="min-height: 200px;">
+                            <div class="relative w-full h-48">
+                                <canvas id="roleChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- ################################################## -->
+
                 <!-- 2. 線上報名表單 -->
                 <section>
                     <h3 class="text-xl font-semibold text-white mb-6 pb-2 border-b border-gray-600 uppercase tracking-wider">
@@ -132,27 +176,31 @@
                     <!-- 表單 -->
                     <form id="registrationForm" class="space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- 姓名 -->
+                            <!-- 姓名 (必填 + 紅色星號) -->
                             <div>
-                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">姓名</label>
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+                                    姓名 <span class="text-red-500">*</span>
+                                </label>
                                 <input type="text" id="name" name="name"
                                        class="form-input-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none transition duration-200"
                                        placeholder="請輸入您的姓名" required>
                             </div>
 
-                            <!-- 電子郵件 -->
+                            <!-- 電子郵件 (必填 + 紅色星號) -->
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">電子郵件 (Email)</label>
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+                                    電子郵件 (Email) <span class="text-red-500">*</span>
+                                </label>
                                 <input type="email" id="email" name="email"
                                        class="form-input-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none transition duration-200"
                                        placeholder="example@email.com" required>
                             </div>
                         </div>
 
-                        <!-- 職稱 (必填) -->
+                        <!-- 職稱 (必填 + 紅色星號) -->
                         <div>
                             <label for="title" class="block text-sm font-medium text-gray-300 mb-2">
-                                職稱 <span class="text-red-400">(必填)</span>
+                                職稱 <span class="text-red-500">*</span>
                             </label>
                             <select id="title" name="title"
                                     class="form-select-industrial w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none transition duration-200"
@@ -236,11 +284,12 @@
     </div>
 
     <script>
-        // ########## 新增/修改的 JavaScript ##########
+        // ########## JavaScript 邏輯整合 ##########
 
-        // 1. 替換成您部署的 Google Apps Script 網址
+        // 1. Google Apps Script 網址
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx22ZK5mbrHkoLrobMHBUVbiCaiM1KfALnopd6zpvMoDZBnjEUMn6jxctEWMuiV2RQw/exec'; 
 
+        // DOM 元素
         const form = document.getElementById('registrationForm');
         const submitButton = document.getElementById('submitButton');
         const buttonSpinner = submitButton.querySelector('.spinner');
@@ -248,18 +297,116 @@
         const successMessage = document.getElementById('successMessage');
         const closeButton = document.getElementById('closeMessage');
         const errorMessageContainer = document.getElementById('errorMessage');
+        
+        // 儀表板元素
+        const kpiTotal = document.getElementById('kpiTotal');
+        const latestAttendee = document.getElementById('latestAttendee');
+        const lastUpdated = document.getElementById('lastUpdated');
+        const roleChartCanvas = document.getElementById('roleChart');
+        let roleChartInstance = null;
+
+        // 職稱對應表
+        const roleMap = {
+            'doctor': '醫師',
+            'nurse': '護理師',
+            'medical_staff': '醫事人員',
+            'admin_staff': '行政人員',
+            'other': '其他',
+            '': '未填寫'
+        };
+
+        // ########## 1. 資料讀取 (Dashboard Logic) ##########
+        
+        async function fetchData() {
+            // 更新狀態文字
+            lastUpdated.textContent = '更新中...';
+            
+            try {
+                const response = await fetch(SCRIPT_URL); // GET 請求
+                if (!response.ok) throw new Error(`HTTP 錯誤! 狀態: ${response.status}`);
+                
+                const result = await response.json();
+                
+                if (result.result === 'success') {
+                    updateDashboard(result.data);
+                    lastUpdated.textContent = `最後更新: ${new Date().toLocaleTimeString()}`;
+                } else {
+                    throw new Error(result.message || '讀取失敗');
+                }
+            } catch (error) {
+                console.error('Dashboard Error:', error);
+                lastUpdated.textContent = '更新失敗 (請檢查部署)';
+                // 這裡選擇不顯示大大的錯誤框，以免干擾填表
+            }
+        }
+
+        function updateDashboard(records) {
+            // 更新總人數
+            kpiTotal.textContent = records.length;
+
+            // 更新最新一筆報名
+            if (records.length > 0) {
+                const last = records[records.length - 1];
+                const roleName = roleMap[last['職稱']] || last['職稱'];
+                
+                // 只顯示職稱，不顯示姓名 (已套用資料最小化原則)
+                latestAttendee.innerHTML = `<span class="text-blue-400 font-bold">${roleName}</span>`;
+            } else {
+                latestAttendee.textContent = '尚無報名資料';
+            }
+
+            // 更新圖表
+            const roleCounts = records.reduce((acc, r) => {
+                const roleName = roleMap[r['職稱']] || roleMap['other'];
+                acc[roleName] = (acc[roleName] || 0) + 1;
+                return acc;
+            }, {});
+            createRoleChart(roleCounts);
+        }
+
+        function createRoleChart(roleData) {
+            const ctx = roleChartCanvas.getContext('2d');
+            const labels = Object.keys(roleData);
+            const data = Object.values(roleData);
+            
+            const colors = ['#3182CE', '#38A169', '#DD6B20', '#D53F8C', '#805AD5', '#E53E3E'];
+
+            if (roleChartInstance) roleChartInstance.destroy();
+
+            roleChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderColor: '#1f2937', // 背景色 (gray-800)
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%', // 更細的環
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { color: '#cbd5e0', font: { size: 11 } } // 縮小字體適應佈局
+                        }
+                    }
+                }
+            });
+        }
+
+        // ########## 2. 表單提交 (Form Logic) ##########
 
         form.addEventListener('submit', function(event) {
-            // 防止表單實際提交
             event.preventDefault();
-
-            // 顯示載入中狀態
             setLoading(true);
             errorMessageContainer.classList.add('hidden');
 
             const formData = new FormData(form);
 
-            // 使用 fetch 將資料 POST 到 Google Apps Script
             fetch(SCRIPT_URL, {
                 method: 'POST',
                 body: formData,
@@ -267,45 +414,28 @@
             .then(response => response.json())
             .then(data => {
                 if (data.result === 'success') {
-                    // 成功
                     successMessage.classList.remove('hidden');
-                    form.reset(); // (可選) 重置表單
+                    form.reset();
+                    // 關鍵：報名成功後，立即刷新儀表板
+                    fetchData(); 
                 } else {
-                    // 失敗 (由 GAS 回傳)
-                    throw new Error(data.message || '報名失敗，請稍後再試。');
+                    throw new Error(data.message || '報名失敗');
                 }
             })
             .catch(error => {
-                // 網路或 fetch 錯誤
-                console.error('Error:', error);
-                
-                // *** 變更開始 ***
-                // 提供更明確的錯誤提示
-                let userMessage = error.message || '發生未知的錯誤，請檢查您的網路連線。';
-
+                let userMessage = error.message || '未知錯誤';
                 if (userMessage.includes('SpreadsheetApp') || userMessage.includes('openById')) {
-                    userMessage = '伺服器發生錯誤：無法存取 Google Sheet。\n\n' +
-                                  '請檢查：\n' +
-                                  '1. Google Apps Script (Code.gs) 中的 "SHEET_ID" 是否已正確填寫？\n' +
-                                  '2. 您是否已授權 Apps Script 存取 Google Sheets 的權限？\n\n' +
-                                  '詳細錯誤：' + error.message;
+                    userMessage = '後端設定錯誤 (ID 或權限)。';
                 }
-                
                 showError(userMessage);
-                // *** 變更結束 ***
             })
-            .finally(() => {
-                // 無論成功或失敗，都解除載入狀態
-                setLoading(false);
-            });
+            .finally(() => setLoading(false));
         });
 
-        // 關閉成功訊息
         closeButton.addEventListener('click', function() {
             successMessage.classList.add('hidden');
         });
 
-        // 設置按鈕載入狀態
         function setLoading(isLoading) {
             if (isLoading) {
                 submitButton.disabled = true;
@@ -320,16 +450,17 @@
             }
         }
 
-        // 顯示錯誤訊息
         function showError(message) {
             errorMessageContainer.textContent = message;
             errorMessageContainer.classList.remove('hidden');
-            // *** 新增：允許錯誤訊息中的換行符號 \n 生效 ***
             errorMessageContainer.style.whiteSpace = 'pre-wrap';
         }
+
+        // ########## 初始化 ##########
+        // 頁面載入時抓取數據
+        document.addEventListener('DOMContentLoaded', fetchData);
 
     </script>
 
 </body>
 </html>
-
